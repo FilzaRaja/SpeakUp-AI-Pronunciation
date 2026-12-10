@@ -1,0 +1,30 @@
+# Third party Python packages imported by Model.py.
+# Versions are minimums inferred from the APIs the script uses, NOT the exact
+# versions of the original training environment (those were not recorded).
+# Verify in your own environment before relying on them.
+
+# Install a CUDA enabled build from https://pytorch.org first if you train on a GPU.
+torch>=2.1
+
+# Seq2SeqTrainingArguments(eval_strategy=...) needs a recent 4.x release.
+transformers>=4.41,<5
+
+# Model.py reads batch["audio"]["array"]; datasets 4.x changed audio decoding,
+# so stay on 3.x or earlier unless the script is updated.
+datasets>=2.18,<4.0
+
+# Required by Seq2SeqTrainer; Model.py also imports it to print its version.
+accelerate>=0.26
+
+# Imported by Model.py but not used in the current code.
+evaluate
+
+librosa>=0.10
+numpy
+matplotlib
+
+# Not imported directly; used by datasets to decode the SpeechOcean762 audio.
+soundfile
+
+# System dependency (not a pip package): FFmpeg was used by the Flask server
+# (app.py, not retained) to convert uploaded recordings. Model.py does not need it.
